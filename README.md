@@ -2,6 +2,8 @@
 
 > Every district hides something.
 
+![The rain-soaked crossroads, cafe and workshop at dusk](assets/district-at-dusk.webp)
+
 A short, choice-driven browser game about a neighborhood, its secrets, and the price of keeping your word. Set in an original fictional district.
 
 ## Play the three-day demo
