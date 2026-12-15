@@ -13,6 +13,7 @@ A short, choice-driven browser game about a neighborhood, its secrets, and the p
 - Make one decision per day at the crossroads, cafe, or workshop.
 - Your choices affect coins, neighborhood trust, and which options are available later.
 - Open the evidence notebook to review what you actually found. The final options depend on the evidence you gathered.
+- The ending shows the consequence of your final decision and lets you revisit your three-day trail.
 
 ## Test
 

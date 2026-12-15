@@ -8,7 +8,7 @@ const script = fs.readFileSync(path.join(__dirname, '../game.js'), 'utf8');
 function game() {
   const elements = new Map();
   const element = () => ({
-    style: {}, innerHTML: '', appendChild() {}, replaceChildren() {}, focus() {},
+    children: [], style: {}, innerHTML: '', appendChild(child) { this.children.push(child); }, replaceChildren() { this.children = []; }, focus() {},
     querySelector() { return element(); }
   });
   const document = {
@@ -23,6 +23,7 @@ function game() {
   return {
     choose: index => vm.runInContext(`chooseAction(${index})`, ctx),
     value: expr => vm.runInContext(expr, ctx),
+    field: id => document.getElementById(id),
     end: () => document.getElementById('endingArea').innerHTML,
     display: () => document.getElementById('endingArea').style.display
   };
@@ -79,4 +80,22 @@ test('taking the payout after waiting is not counted as earning trust', () => {
   assert.equal(g.value('s.evidence.size'), 0);
   assert.equal(g.value('s.day'), 1);
   assert.equal(g.display(), 'none');
+});
+
+test('different final choices have distinct outcomes under the same ending', () => {
+  for (const [choice, outcome] of [[0, /pinned the evidence/], [2, /took the money/]]) {
+    const g = game();
+    g.choose(0);
+    g.choose(0);
+    g.choose(choice);
+    assert.match(g.end(), /Truth Without Allies/);
+    assert.match(g.field('endingOutcome').textContent, outcome);
+    assert.deepEqual(g.field('endingRecap').children.map(item => item.textContent),
+      Array.from(g.value('s.dayNotes')));
+    assert.equal(g.field('endingRecap').children.length, 3);
+    assert.equal(g.field('memoryLog').hidden, true);
+    g.value('resetGame()');
+    assert.equal(g.value('s.dayNotes.length'), 0);
+    assert.equal(g.field('memoryLog').hidden, false);
+  }
 });

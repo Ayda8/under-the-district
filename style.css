@@ -137,6 +137,9 @@ button:disabled { opacity: 0.42; cursor: not-allowed; }
   margin-bottom: 14px;
 }
 .ending-title { font-size: 1.15rem; font-weight: 700; color: #ffbe55; margin-bottom: 8px; }
+.ending-outcome { margin-block: 10px 14px; }
+.ending-box ol { padding-inline-start: 22px; }
+.ending-box li + li { margin-top: 6px; }
 .btn-restart {
   background: #e09f3e;
   color: #16110a;

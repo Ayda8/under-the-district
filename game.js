@@ -9,6 +9,7 @@ const initialState = () => ({
   trust: 45,
   evidence: new Set(),
   ended: false,
+  dayNotes: [],
   shopkeeperCompensated: false,
   promisedShopkeeper: false,
   shopkeeperUpset: false,
@@ -222,11 +223,23 @@ function showEnding() {
   endBox.innerHTML = `
     <section class="ending-box" aria-labelledby="endingTitle">
       <h2 class="ending-title" id="endingTitle" tabindex="-1">${title}</h2>
-      <p class="panel-desc">${findings}</p>
+      <p class="memory-box ending-outcome" id="endingOutcome"></p>
+      <p class="panel-desc"><strong>What you uncovered:</strong> ${findings}</p>
       <p class="panel-desc">${standing} (Trust: ${s.trust})</p>
+      <details class="evidence">
+        <summary>Review your three days</summary>
+        <ol id="endingRecap"></ol>
+      </details>
       <button type="button" class="btn-restart">Replay and try different choices</button>
     </section>
   `;
+  document.getElementById("endingOutcome").textContent = s.lastNote;
+  const recap = document.getElementById("endingRecap");
+  s.dayNotes.forEach(note => {
+    const item = document.createElement("li");
+    item.textContent = note;
+    recap.appendChild(item);
+  });
   endBox.querySelector("button").onclick = resetGame;
   document.getElementById("endingTitle").focus();
 }
@@ -243,6 +256,7 @@ function chooseAction(idx) {
     s.lastNote += " You broke your promise to Kazem (−12 trust).";
   }
   clamp();
+  s.dayNotes.push(s.lastNote);
 
   if (s.day < 3) {
     s.day += 1;
@@ -260,7 +274,9 @@ function render() {
   document.getElementById("moneyVal").textContent = s.money;
   document.getElementById("trustVal").textContent = s.trust;
   document.getElementById("clueVal").textContent = `${s.evidence.size} / ${Object.keys(EVIDENCE).length}`;
-  document.getElementById("memoryLog").textContent = s.lastNote;
+  const memoryLog = document.getElementById("memoryLog");
+  memoryLog.hidden = s.ended;
+  memoryLog.textContent = s.ended ? "" : s.lastNote;
   const evidenceList = document.getElementById("evidenceList");
   evidenceList.replaceChildren(...(s.evidence.size ? [...s.evidence].map(id => EVIDENCE[id]) : ["No evidence yet."]).map(line => {
     const item = document.createElement("li");
@@ -315,7 +331,9 @@ function render() {
 function resetGame() {
   s = initialState();
   document.getElementById("gameplayArea").style.display = "block";
-  document.getElementById("endingArea").style.display = "none";
+  const endBox = document.getElementById("endingArea");
+  endBox.style.display = "none";
+  endBox.replaceChildren();
   render();
   document.getElementById("sceneTitle").focus();
 }
