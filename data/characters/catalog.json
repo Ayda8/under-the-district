@@ -1,0 +1,97 @@
+{
+  "schemaVersion": 1,
+  "characters": [
+    {
+      "id": "sam",
+      "nameFa": "سام",
+      "nameEn": "Sam",
+      "kind": "human"
+    },
+    {
+      "id": "zal",
+      "nameFa": "زال",
+      "nameEn": "Zal",
+      "kind": "human"
+    },
+    {
+      "id": "rudabeh",
+      "nameFa": "رودابه",
+      "nameEn": "Rudabeh",
+      "kind": "human"
+    },
+    {
+      "id": "rostam",
+      "nameFa": "رستم",
+      "nameEn": "Rostam",
+      "kind": "human"
+    },
+    {
+      "id": "mehrab",
+      "nameFa": "مهراب",
+      "nameEn": "Mehrab",
+      "kind": "human"
+    },
+    {
+      "id": "sindokht",
+      "nameFa": "سیندخت",
+      "nameEn": "Sindokht",
+      "kind": "human"
+    },
+    {
+      "id": "zahhak",
+      "nameFa": "ضحاک",
+      "nameEn": "Zahhak",
+      "kind": "mythic"
+    },
+    {
+      "id": "simurgh",
+      "nameFa": "سیمرغ",
+      "nameEn": "Simurgh",
+      "kind": "mythic"
+    }
+  ],
+  "relationships": [
+    {
+      "from": "sam",
+      "to": "zal",
+      "type": "parent_of",
+      "status": "unverified"
+    },
+    {
+      "from": "zal",
+      "to": "rostam",
+      "type": "parent_of",
+      "status": "unverified"
+    },
+    {
+      "from": "rudabeh",
+      "to": "rostam",
+      "type": "parent_of",
+      "status": "unverified"
+    },
+    {
+      "from": "mehrab",
+      "to": "rudabeh",
+      "type": "parent_of",
+      "status": "unverified"
+    },
+    {
+      "from": "sindokht",
+      "to": "rudabeh",
+      "type": "parent_of",
+      "status": "unverified"
+    },
+    {
+      "from": "zahhak",
+      "to": "mehrab",
+      "type": "ancestor_of",
+      "status": "unverified"
+    },
+    {
+      "from": "simurgh",
+      "to": "zal",
+      "type": "mentor_of",
+      "status": "unverified"
+    }
+  ]
+}
