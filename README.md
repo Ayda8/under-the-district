@@ -16,6 +16,13 @@ Contemporary Iranian life, historic architecture, Shahnameh-inspired motifs, mod
 
  See the [art direction](assets/concept-art/siahsang/README.md).
 
+
+## Rostam — approved character concept V1
+
+![Rostam character concept](assets/concept-art/siahsang/Rostam_%20Hero%20of%20SiahSang.png)
+
+Approved AI-generated visual reference for the protagonist: muscular build, light golden-brown hair, light hazel eyes and Persian-inspired costume details. This is concept art, not a final game model or gameplay screenshot.
+
 ## Design documents
 
 - [Game design](docs/siahsang/GAME_DESIGN.md)
