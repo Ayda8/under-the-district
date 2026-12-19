@@ -1,10 +1,26 @@
-# Under the District
+# SIAHSANG | سیاه‌سنگ
+
+### Under the District
 
 > Every district hides something.
 
-![The rain-soaked crossroads, cafe and workshop at dusk](assets/district-at-dusk.webp)
+A Persian urban dark-fantasy narrative RPG in development, set in a fictional Tehran-inspired neighborhood. Rudabeh seeks her estranged son Rostam as Zahhak returns and the consequences of Zal's ancient pact threaten their home.
 
-A short, choice-driven browser game about a neighborhood, its secrets, and the price of keeping your word. Set in an original fictional district.
+## Visual direction
+
+Contemporary Iranian life, historic architecture, Shahnameh-inspired motifs, modern clothing, warm daylight and mysterious nights. The approved day/night concept images are pending upload. See the [art direction](assets/concept-art/siahsang/README.md).
+
+## Design documents
+
+- [Game design](docs/siahsang/GAME_DESIGN.md)
+- [Lore and sources](docs/siahsang/LORE.md)
+- [Development roadmap](docs/siahsang/ROADMAP.md)
+
+## Current playable prototype
+
+![Original prototype district at dusk](assets/district-at-dusk.webp)
+
+The existing three-day browser demo predates the Siahsang story and remains playable while the new game is developed.
 
 ## Play the three-day demo
 
