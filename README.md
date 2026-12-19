@@ -8,7 +8,13 @@ A Persian urban dark-fantasy narrative RPG in development, set in a fictional Te
 
 ## Visual direction
 
-Contemporary Iranian life, historic architecture, Shahnameh-inspired motifs, modern clothing, warm daylight and mysterious nights. The approved day/night concept images are pending upload. See the [art direction](assets/concept-art/siahsang/README.md).
+Contemporary Iranian life, historic architecture, Shahnameh-inspired motifs, modern clothing, warm daylight and mysterious nights. The approved day/night concept images establish the visual direction.
+
+![Siahsang by day](assets/concept-art/siahsang/district-day.webp)
+
+![Siahsang by night](assets/concept-art/siahsang/district-night.webp)
+
+ See the [art direction](assets/concept-art/siahsang/README.md).
 
 ## Design documents
 
