@@ -23,6 +23,13 @@ Contemporary Iranian life, historic architecture, Shahnameh-inspired motifs, mod
 
 Approved AI-generated visual reference for the protagonist: muscular build, light golden-brown hair, light hazel eyes and Persian-inspired costume details. This is concept art, not a final game model or gameplay screenshot.
 
+
+## Zal — character concept V1 (review candidate)
+
+![Zal character concept](assets/concept-art/siahsang/Zal_%20Under%20the%20District%20Character%20Collage.png)
+
+AI-generated visual concept of Zal, Rostam's father, with silver-white hair, Simurgh-inspired feather motifs and an imposing elder presence. This artwork is a review candidate rather than a finalized game model. Its costume and age are subject to art-direction approval.
+
 ## Design documents
 
 - [Game design](docs/siahsang/GAME_DESIGN.md)
