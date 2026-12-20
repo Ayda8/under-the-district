@@ -14,3 +14,10 @@ These are AI-generated concept references, not final game assets. Keep geography
 ![Rostam character concept](Rostam_%20Hero%20of%20SiahSang.png)
 
 Approved AI-generated visual reference for the protagonist: muscular build, light golden-brown hair, light hazel eyes and Persian-inspired costume details. This is concept art, not a final game model or gameplay screenshot.
+
+
+## Zal — character concept V1 (review candidate)
+
+![Zal character concept](Zal_%20Under%20the%20District%20Character%20Collage.png)
+
+AI-generated visual concept of Zal, Rostam's father, with silver-white hair, Simurgh-inspired feather motifs and an imposing elder presence. This artwork is a review candidate rather than a finalized game model. Its costume and age are subject to art-direction approval.
