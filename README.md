@@ -37,6 +37,13 @@ AI-generated visual concept of Zal, Rostam's father, with silver-white hair, Sim
 
 Approved AI-generated reference for Rostam's mother: a mature woman around fifty, brown eyebrows, hazel-green eyes, subtly silver-streaked hair, a knowing playful expression, modern Persian-inspired aristocratic clothing, and restrained serpent imagery referencing her ancestry. Her guiding line is “خون من، سرنوشت من نیست.” This image is concept art rather than in-game footage or a finished character model.
 
+
+## Zahhak — antagonist concept dossier V1
+
+![Zahhak character dossier](assets/concept-art/siahsang/Zahhak_%20Under%20the%20District%20Dossier.png)
+
+AI-generated visual concept of the main antagonist, inspired by the Shahnameh: the two serpents on his shoulders, corruption through Iblis, insatiable greed (Az), his fear of Fereydun, and imprisonment at Mount Damavand. This is concept art rather than gameplay footage or a finished character model. The narrative adaptation and exact mythological sourcing remain subject to review.
+
 ## Design documents
 
 - [Game design](docs/siahsang/GAME_DESIGN.md)
