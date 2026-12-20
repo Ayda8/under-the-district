@@ -16,5 +16,9 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
+      - name: Install browser bundler
+        run: npm install
+      - name: Build playable cafe scene
+        run: npm run build:cafe
       - name: Run game and domain tests
-        run: node --test test/*.test.cjs
+        run: npm test
