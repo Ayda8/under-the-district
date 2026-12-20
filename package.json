@@ -1,0 +1,11 @@
+{
+  "name": "siahsang-playable-prototype",
+  "private": true,
+  "scripts": {
+    "test": "node --test test/*.test.cjs",
+    "build:cafe": "esbuild playable/cafe-entry.cjs --bundle --platform=browser --outfile=playable/cafe.bundle.js"
+  },
+  "devDependencies": {
+    "esbuild": "^0.25.0"
+  }
+}
