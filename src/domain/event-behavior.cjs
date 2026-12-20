@@ -1,6 +1,6 @@
 'use strict';
 
-const {createMemoryStore} = require('./memory.cjs');
+const {createMemoryStore, restoreMemoryStore} = require('./memory.cjs');
 const {createSocialState, METRICS} = require('./social-state.cjs');
 
 // Events declare who witnessed them and their authored social effects.
@@ -11,9 +11,14 @@ function createEventBehaviorEngine(characterIds, options = {}) {
   }
   const ids = new Set(characterIds);
   if (ids.size !== characterIds.length) throw new Error('Duplicate character ID');
-  const memory = createMemoryStore(characterIds, options.memory);
+  const save = options.save;
+  if (save !== undefined) validateSave(characterIds, save);
+  const memory = save ? restoreMemoryStore(characterIds, save.memory) : createMemoryStore(characterIds, options.memory);
   const social = createSocialState(characterIds);
-  const applied = new Set();
+  if (save) {
+    for (const entry of save.social) social.apply(entry.from, entry.to, entry.metrics);
+  }
+  const applied = new Set(save ? save.appliedEventIds : []);
 
   function requireId(id) {
     if (!ids.has(id)) throw new Error('Unknown character: ' + id);
@@ -91,4 +96,53 @@ function createEventBehaviorEngine(characterIds, options = {}) {
   });
 }
 
-module.exports = {createEventBehaviorEngine};
+// Validate the full save before constructing/restoring state. Never trust a save's scores.
+function validateSave(characterIds, save) {
+  if (!save || typeof save !== 'object' || Array.isArray(save) ||
+      save.version !== 1 || !Array.isArray(save.appliedEventIds) ||
+      !Array.isArray(save.social) || !save.memory) throw new Error('Unsupported event save');
+
+  const ids = new Set(characterIds);
+  const seenEvents = new Set();
+  for (const id of save.appliedEventIds) {
+    if (typeof id !== 'string' || !id || seenEvents.has(id)) throw new Error('Invalid applied event ID');
+    seenEvents.add(id);
+  }
+
+  // This separately validates character references, event observations and retention limits.
+  const restored = restoreMemoryStore(characterIds, save.memory);
+  if (restored.snapshot().memories.length !== save.memory.memories.length) {
+    throw new Error('Invalid memory save: retention overflow');
+  }
+  for (const observation of save.memory.memories) {
+    let identity;
+    try { identity = JSON.parse(observation.id); } catch { throw new Error('Invalid observation identity'); }
+    if (!Array.isArray(identity) || identity.length !== 2 ||
+        identity[1] !== observation.observerId || !seenEvents.has(identity[0])) {
+      throw new Error('Memory refers to unknown event');
+    }
+  }
+
+  const seenRelationships = new Set();
+  for (const entry of save.social) {
+    if (!entry || typeof entry !== 'object' || Array.isArray(entry) ||
+        !ids.has(entry.from) || !ids.has(entry.to) || entry.from === entry.to ||
+        !entry.metrics || typeof entry.metrics !== 'object' || Array.isArray(entry.metrics)) {
+      throw new Error('Invalid social save');
+    }
+    const key = JSON.stringify([entry.from, entry.to]);
+    if (seenRelationships.has(key)) throw new Error('Duplicate social relationship');
+    seenRelationships.add(key);
+    if (Object.keys(entry.metrics).length !== METRICS.length ||
+        METRICS.some(metric => !Number.isSafeInteger(entry.metrics[metric]) ||
+          entry.metrics[metric] < 0 || entry.metrics[metric] > 100)) {
+      throw new Error('Invalid social scores');
+    }
+  }
+}
+
+function restoreEventBehaviorEngine(characterIds, save) {
+  return createEventBehaviorEngine(characterIds, {save});
+}
+
+module.exports = {createEventBehaviorEngine, restoreEventBehaviorEngine};
