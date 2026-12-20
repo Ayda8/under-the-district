@@ -35,3 +35,10 @@ Approved AI-generated reference for Rostam's mother: a mature woman around fifty
 ![Zahhak character dossier](Zahhak_%20Under%20the%20District%20Dossier.png)
 
 AI-generated visual concept of the main antagonist, inspired by the Shahnameh: the two serpents on his shoulders, corruption through Iblis, insatiable greed (Az), his fear of Fereydun, and imprisonment at Mount Damavand. This is concept art rather than gameplay footage or a finished character model. The narrative adaptation and exact mythological sourcing remain subject to review.
+
+
+## Bijan — approved character concept V1
+
+![Bijan character concept](Bijan_%20A%20Cinematic%20Character%20Dossier.png)
+
+Modern Tehran-inspired noir character concept: an independent rugged man around thirty, with tied-back dark hair, a long soft-jawed face, large dark eyes, and tailored luxurious black streetwear. Bijan is an early rival and potential close ally to Rostam; his family and motives are still being developed. This is AI-generated concept art, not final in-game character art.
