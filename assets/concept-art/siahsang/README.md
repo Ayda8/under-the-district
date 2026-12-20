@@ -21,3 +21,10 @@ Approved AI-generated visual reference for the protagonist: muscular build, ligh
 ![Zal character concept](Zal_%20Under%20the%20District%20Character%20Collage.png)
 
 AI-generated visual concept of Zal, Rostam's father, with silver-white hair, Simurgh-inspired feather motifs and an imposing elder presence. This artwork is a review candidate rather than a finalized game model. Its costume and age are subject to art-direction approval.
+
+
+## Rudabeh — approved character concept V1
+
+![Rudabeh character concept](Rodabeh_%20Under%20the%20District%20Character%20Board.png)
+
+Approved AI-generated reference for Rostam's mother: a mature woman around fifty, brown eyebrows, hazel-green eyes, subtly silver-streaked hair, a knowing playful expression, modern Persian-inspired aristocratic clothing, and restrained serpent imagery referencing her ancestry. Her guiding line is “خون من، سرنوشت من نیست.” This image is concept art rather than in-game footage or a finished character model.
