@@ -1,10 +1,33 @@
 # SIAHSANG | سیاه‌سنگ
 
+![Siahsang — Under the District](docs/branding/hero.svg)
+
 ### Under the District
 
 > Every district hides something.
 
 A Persian urban dark-fantasy narrative RPG in development, set in a fictional Tehran-inspired neighborhood. Rudabeh seeks her estranged son Rostam as Zahhak returns and the consequences of Zal's ancient pact threaten their home.
+
+## The world
+
+An original modern adaptation inspired by the Shahnameh, rather than a retelling of the epic. Explore the [lore and adaptation boundaries](docs/siahsang/LORE.md).
+
+## First playable — Cafe meeting
+
+A separate 2D narrative prototype explores Rostam and Bijan's encounter through three authored Persian responses, witnessed events, NPC memory, directional relationships and context-dependent dialogue. Local browser saves are supported. See the [playable guide](playable/README.md) for setup.
+
+## Narrative systems
+
+```mermaid
+flowchart LR
+  Choice[Player choice] --> Event[Witnessed event]
+  Event --> Memory[NPC memory]
+  Event --> Relationship[Directional relationships]
+  Memory --> Dialogue[Dialogue selection]
+  Relationship --> Dialogue
+```
+
+Explore the design documents for [NPC memory](docs/siahsang/NPC_MEMORY.md), [event behavior](docs/siahsang/EVENT_BEHAVIOR.md), and [dynamic dialogue](docs/siahsang/DYNAMIC_DIALOGUE.md). Domain modules and automated tests are present in the repository; this diagram describes the cafe prototype's documented flow, not a completed game engine.
 
 ## Visual direction
 
@@ -72,10 +95,18 @@ The existing three-day browser demo predates the Siahsang story and remains play
 - Open the evidence notebook to review what you actually found. The final options depend on the evidence you gathered.
 - The ending shows the consequence of your final decision and lets you revisit your three-day trail.
 
-## Test
+## Test and build
 
 ```sh
-node --test
+npm install
+npm test
+npm run build:cafe
 ```
 
-The tests cover all first- and second-day combinations, evidence gating, promise enforcement, and endings.
+The repository includes tests for the original demo, character catalog, memory, relationships, dialogue, event behavior, social state, saves and cafe scene. See [CI configuration](.github/workflows/tests.yml).
+
+## Development status
+
+The original three-day demo and the separate cafe prototype are early playable experiments. The character and environment boards are AI-generated concept references, not finished game assets. A full 3D game is not yet implemented.
+
+Created by [Aida Kabiri](https://github.com/Ayda8).
